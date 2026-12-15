@@ -147,7 +147,7 @@ func (s *Server) poolStatus(w http.ResponseWriter, r *http.Request) {
 				ps.Capacity += s.cfg.InitialConcurrency
 			}
 		}
-		for _, st := range s.gw.Sched.Snapshot() {
+		for _, st := range s.slotSnapshot(r.Context()) {
 			pid := channelPool[st.ChannelID]
 			ps := byPool[pid]
 			if ps == nil {

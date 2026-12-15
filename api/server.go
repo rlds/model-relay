@@ -14,6 +14,7 @@ import (
 
 	"model-relay/config"
 	"model-relay/gateway"
+	"model-relay/state"
 	"model-relay/store"
 	"model-relay/wire"
 )
@@ -42,7 +43,13 @@ type Server struct {
 	st  *store.Store
 	gw  *gateway.Gateway
 	log *slog.Logger
+	// sharedSnapshot 是多实例共享状态快照源；nil = 纯本地（单机版）。
+	sharedSnapshot state.Snapshotter
 }
+
+// SetSharedSnapshot 注入全局共享槽位快照源（server 多实例模式）。
+// 注入后管理面“并发调度/池状态”的实时字段以共享表为准，避免只显示本实例。
+func (s *Server) SetSharedSnapshot(snap state.Snapshotter) { s.sharedSnapshot = snap }
 
 // NewServer creates the HTTP server.
 func NewServer(cfg *config.Config, st *store.Store, gw *gateway.Gateway, log *slog.Logger) *Server {

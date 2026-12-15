@@ -815,7 +815,7 @@ func (s *Server) scheduler(w http.ResponseWriter, r *http.Request) {
 	// 只展示「最近被请求过」的 渠道×模型 槽位：调度器仅有流量的渠道会建槽，
 	// 这里再按最近使用时间过滤（长期无请求的不占位）；处于有负载（在途>0）、
 	// 冷却或 TPM 等待中的槽位无论多久都保留，避免漏看异常状态。
-	all := s.gw.Sched.Snapshot()
+	all := s.slotSnapshot(r.Context())
 	// 调度器槽位按需创建；重启后/无流量时 Snapshot 为空。
 	// 用已启用渠道的模型配置补齐 idle 槽位，保证并发调度页始终可查看配置容量。
 	existing := map[string]struct{}{}

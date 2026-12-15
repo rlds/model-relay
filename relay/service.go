@@ -203,6 +203,10 @@ func (s *Service) buildLocked(cfg Settings) {
 		gw.InstanceID = s.instanceID
 	}
 	srv := relayapi.NewServer(rc, s.st, gw, s.log)
+	if s.opts.StateMode == StateShared {
+		// 多实例：管理面实时槽位以共享表为全局事实源。
+		srv.SetSharedSnapshot(s.st)
+	}
 	s.gw, s.api, s.adminKey, s.active = gw, srv, rc.AdminKey, true
 }
 
