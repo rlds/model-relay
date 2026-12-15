@@ -16,7 +16,7 @@ import (
 
 	"model-relay/config"
 	"model-relay/gateway"
-	"model-relay/store"
+	"model-relay/store/sqlite"
 )
 
 // newTimeoutFixture builds a relay server with one openai channel whose
@@ -33,7 +33,7 @@ func newTimeoutFixture(t *testing.T, up *httptest.Server, timeoutSec int) *fixtu
 	cfg.UpstreamIdleTimeoutSec = timeoutSec
 	cfg.DefaultTPM = 0 // 超时语义测试放开 TPM 限制
 
-	st, err := store.OpenSQLite(t.TempDir() + "/relay.db")
+	st, err := sqlite.Open(t.TempDir() + "/relay.db")
 	if err != nil {
 		t.Fatal(err)
 	}

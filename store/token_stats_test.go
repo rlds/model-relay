@@ -1,15 +1,25 @@
 package store
 
 import (
+	"database/sql"
 	"testing"
+
+	_ "modernc.org/sqlite"
+
+	"model-relay/schema"
 )
 
 func newStatStore(t *testing.T) *Store {
 	t.Helper()
-	st, err := OpenSQLite(t.TempDir() + "/relay.db")
+	path := t.TempDir() + "/relay.db"
+	db, err := sql.Open("sqlite", "file:"+path+"?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)&_pragma=foreign_keys(1)")
 	if err != nil {
 		t.Fatal(err)
 	}
+	if err := schema.MigrateSQLite(db); err != nil {
+		t.Fatal(err)
+	}
+	st := OpenSQLiteDB(db)
 	t.Cleanup(func() { st.Close() })
 	return st
 }

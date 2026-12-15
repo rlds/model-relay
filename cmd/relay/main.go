@@ -17,6 +17,7 @@ import (
 	"model-relay/config"
 	"model-relay/relay"
 	"model-relay/store"
+	"model-relay/store/sqlite"
 	"model-relay/webui"
 )
 
@@ -50,7 +51,7 @@ func main() {
 
 	svc := relay.NewService(relay.Options{
 		Settings:  relay.StaticProvider{S: relay.SettingsFromConfig(cfg)},
-		OpenStore: func(context.Context) (*store.Store, error) { return store.OpenSQLite(cfg.DBPath()) },
+		OpenStore: func(context.Context) (*store.Store, error) { return sqlite.Open(cfg.DBPath()) },
 		StateMode: relay.StateLocal,
 		Version:   "standalone",
 		Logger:    logger,

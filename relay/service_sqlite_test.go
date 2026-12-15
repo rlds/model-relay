@@ -13,6 +13,7 @@ import (
 
 	"model-relay/config"
 	"model-relay/store"
+	"model-relay/store/sqlite"
 )
 
 // TestServiceSQLiteEndToEnd 覆盖统一门面的单机版装配路径：
@@ -38,7 +39,7 @@ func TestServiceSQLiteEndToEnd(t *testing.T) {
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	svc := NewService(Options{
 		Settings:  StaticProvider{S: SettingsFromConfig(cfg)},
-		OpenStore: func(context.Context) (*store.Store, error) { return store.OpenSQLite(dir + "/relay.db") },
+		OpenStore: func(context.Context) (*store.Store, error) { return sqlite.Open(dir + "/relay.db") },
 		StateMode: StateLocal,
 		Logger:    logger,
 	})

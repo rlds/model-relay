@@ -111,6 +111,12 @@ func OpenMySQL(dsn string) (*Store, error) {
 // Open 是 OpenMySQL 的别名，便于旧 relay 调用点平移。
 func Open(dsn string) (*Store, error) { return OpenMySQL(dsn) }
 
+// OpenSQLiteDB 用已打开的 SQLite *sql.DB 构造 Store（ownsDB=true：Close
+// 时关闭连接池）。建表迁移由调用方（store/sqlite 子包）先执行。
+func OpenSQLiteDB(db *sql.DB) *Store {
+	return &Store{db: &dbConn{DB: db, mysql: false}, ownsDB: true}
+}
+
 // Close closes the store-owned database pool.
 func (s *Store) Close() error {
 	if s == nil || s.db == nil || !s.ownsDB {

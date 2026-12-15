@@ -17,6 +17,7 @@ import (
 	"model-relay/config"
 	"model-relay/gateway"
 	"model-relay/store"
+	"model-relay/store/sqlite"
 )
 
 // ---- mock upstreams ----
@@ -146,7 +147,7 @@ func newFixtureWithConfig(t *testing.T, failFirstOpen int64, counter *atomic.Int
 	upOpen := openAIUpstream(t, failFirstOpen, counter)
 	upAnt := anthropicUpstream(t)
 
-	st, err := store.OpenSQLite(t.TempDir() + "/relay.db")
+	st, err := sqlite.Open(t.TempDir() + "/relay.db")
 	if err != nil {
 		t.Fatal(err)
 	}
