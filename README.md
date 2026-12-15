@@ -230,26 +230,39 @@ user 消息携带该会话人类消息的 JSON 数组）。中继识别这类请
 - chess 服务端只需把 OpenAI 适配器的 `endpoint` 指向中转（如 `http://127.0.0.1:8397/v1`）、`api_key` 填 relay 签发的 `sk-relay-…`，即可获得故障切换与记录能力，代码零改动
 - 上游密钥只保存在 relay 的 SQLite 中，业务库不再持有
 
-## 目录结构
+## 目录结构（统一代码包）
+
+本仓库同时是单机版二进制与 chess/server 内嵌版的**唯一代码源**：
+server 以 Go module 依赖方式引用本仓库的公共包，不再复制 relay 代码。
 
 ```
 model-relay/
-├── cmd/relay/            # 入口（含优雅退出、日志清理、~/.claude 自动导入）
-├── internal/
-│   ├── api/              # HTTP 路由：数据面 + 管理面 + 导入
-│   ├── claudecfg/        # ~/.claude settings*.json 解析与导入候选
-│   ├── config/           # 配置装载（flag/env/file）
-│   ├── gateway/          # 路由、熔断器、转发编排、流式泵
-│   ├── store/            # SQLite：channels/tokens/request_logs/failure_logs + 内容去重/压缩单元（data_units/seq_nodes/request_seqs）+ 会话标题（session_titles）
-│   ├── webui/            # 管理台嵌入（dist 由 webui/ 构建产出）
-│   └── wire/             # OpenAI↔Anthropic 协议转换与 SSE
-├── webui/                # 管理台源码（TypeScript + esbuild，无框架）
-├── research/             # 开源方案调研报告
-├── build.sh              # 编译脚本（前端 + Go，GOCACHE 固定 .gocache/）
+├── cmd/relay/            # 单机版入口（SQLite + 本地调度 + 内嵌管理台 + ~/.claude 导入）
+├── cmd/modelrelay-schema/# MySQL schema 迁移/检查命令（server 部署使用）
+├── relay/                # 统一门面：Options/StateMode/Service/DataHandler/AdminHandler/ServeAdmin
+├── state/                # 调度/熔断状态后端接口（Local / MySQL Shared 二选一）
+├── api/                  # HTTP：数据面 + 管理面 + 单机版导入接口
+├── gateway/              # 路由、调度、熔断、转发编排、流式泵（两端共用）
+├── store/                # 统一存储：SQLite / MySQL 双方言 + 内容去重/压缩 + 会话标题 + 共享状态原子操作
+├── schema/               # MySQL DDL/版本检查 + SQLite 建表迁移
+├── wire/                 # OpenAI↔Anthropic 协议转换与 SSE
+├── config/               # 单机版配置装载（flag/env/file）
+├── claudecfg/            # ~/.claude settings*.json 解析与导入候选（单机版专用）
+├── webui/                # 管理台源码 + 构建产物（TypeScript + esbuild）
+├── platform/httpclient/  # 上游 HTTP 客户端工厂（连接复用/超时口径）
+├── build.sh              # 编译脚本（前端 + Go）
 ├── start.sh              # 启动脚本（start/fg/stop/restart/status/logs，按需自动编译）
 ├── config.example.json
-└── PROGRESS.md           # 进度记录
+└── README.md
 ```
+
+### 状态模式（单一状态源）
+
+- 单机版：`relay.Options{StateMode: relay.StateLocal}`，调度/熔断全部在进程内；
+- server 多实例：`StateMode: relay.StateShared`，`*store.Store` 作为
+  `state.Shared` 注入 Gateway，并发槽/AIMD/冷却/熔断/分钟配额通过 MySQL
+  共享表跨实例协调；
+- **禁止**两种模式同时启用（旧 server 版“本地内存 + 共享状态”叠加已移除）。
 
 ## 测试
 
@@ -262,5 +275,8 @@ go vet ./...
 
 - 跨协议转换支持文本对话与 `tools` 函数调用；图片等多模态字段不互转（同协议透传不受影响）
 - 流式响应中继不做断流重试（业界网关一致行为），仅记录
-- 并发调度与熔断为单进程内存态（重启后重新学习）；无分布式部署能力（精简版定位，chess/server 版的多实例共享状态/租约/MySQL 存储未移植到本项目）
+- 单机版并发调度与熔断为单进程内存态（重启后重新学习）；多实例部署使用
+  `StateMode=StateShared`（MySQL 共享状态，由 chess/server 装配）
+- 统一包不再执行旧版 SQLite 的 request_units/request_body 存量数据迁移
+  （业务表结构与统计保留）；从旧版本升级前请备份 `data/` 目录
 - 管理台 UI 仍为迁移前功能集：模型池、模型容量、池状态/时序、Responses 调试等新能力目前通过管理 API 使用

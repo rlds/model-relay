@@ -1,5 +1,5 @@
 # 运行产物
-relay
+bin/
 data/
 *.db
 *.db-wal
@@ -14,6 +14,6 @@ admin.key
 docs
 PROGRESS.md
 research
-internal/webui/dist
+webui/dist
 realtest_channels.py
 webui/node_modules

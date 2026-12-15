@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # model-relay 编译脚本：管理台前端 + Go 单二进制
 #
-# 流程：webui（TypeScript → esbuild → internal/webui/dist，go:embed 进二进制）
+# 流程：webui（TypeScript → esbuild → webui/dist，go:embed 进二进制）
 #       → go build ./cmd/relay → ./relay
 #
 # 说明：
@@ -20,13 +20,14 @@ export GOCACHE="$(env -u GOCACHE go env GOCACHE)"
 export GOPROXY="${GOPROXY:-https://goproxy.cn,https://proxy.golang.org,direct}"
 
 if [ "${1:-}" != "--skip-webui" ]; then
-  echo "==> build webui (TypeScript → internal/webui/dist)"
+  echo "==> build webui (TypeScript → webui/dist)"
   (cd webui && node build.mjs)
 else
   echo "==> skip webui"
 fi
 
 echo "==> go build relay"
-go build -ldflags "-s -w" -o relay ./cmd/relay
+mkdir -p bin
+go build -ldflags "-s -w" -o bin/relay ./cmd/relay
 
-echo "==> done: ./relay"
+echo "==> done: ./bin/relay"

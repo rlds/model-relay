@@ -1,4 +1,4 @@
-// build.mjs — bundle the TypeScript UI into internal/webui/dist (embedded
+// build.mjs — bundle the TypeScript UI into webui/dist (embedded
 // by the Go binary). Usage: npm run build [-- --watch]
 import * as esbuild from "esbuild";
 import { mkdirSync, copyFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const outDir = join(here, "..", "internal", "webui", "dist");
+const outDir = join(here, "dist");
 mkdirSync(outDir, { recursive: true });
 
 const watch = process.argv.includes("--watch");

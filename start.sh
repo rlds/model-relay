@@ -17,7 +17,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-BIN=./relay
+BIN=./bin/relay
 PID_FILE=data/relay.pid
 LOG_FILE=data/relay.log
 # shellcheck disable=SC2086  # ARGS 有意按空白分词展开
@@ -33,8 +33,8 @@ running() {
 
 needs_build() {
   [ -x "$BIN" ] || return 0
-  # 源码（含 internal/webui/dist 嵌入产物）任一比二进制新 → 需要重编
-  [ -n "$(find cmd internal go.mod go.sum webui/src webui/build.mjs -newer "$BIN" -print -quit 2>/dev/null)" ]
+  # 源码（含 webui/dist 嵌入产物）任一比二进制新 → 需要重编
+  [ -n "$(find cmd wire config store gateway api state relay schema platform claudecfg go.mod go.sum webui/src webui/build.mjs webui/dist -newer "$BIN" -print -quit 2>/dev/null)" ]
 }
 
 listen_addr() {
