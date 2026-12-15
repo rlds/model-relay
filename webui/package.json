@@ -1,0 +1,19 @@
+{
+  "name": "model-relay-webui",
+  "private": true,
+  "version": "1.0.0",
+  "description": "model-relay management UI (TypeScript, bundled with esbuild)",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node ui_api.test.mjs",
+    "e2e": "node ui_e2e.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "puppeteer-core": "^25.14.0",
+    "typescript": "^5.6.0"
+  }
+}

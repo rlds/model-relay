@@ -1,0 +1,19 @@
+# 运行产物
+relay
+data/
+*.db
+*.db-wal
+*.db-shm
+admin.key
+
+# 前端依赖随仓库附带（webui/node_modules 已提交，离线可构建，无需 npm install）
+
+# 本地开发
+.DS_Store
+.gocache/
+docs
+PROGRESS.md
+research
+internal/webui/dist
+realtest_channels.py
+webui/node_modules
