@@ -230,3 +230,23 @@ func TestUsageStatsBackfill(t *testing.T) {
 		t.Fatalf("usageDay wrong: %s", usageDay("2026-10-20T05:00:00Z"))
 	}
 }
+
+// TestUsageTotalsEmptyStore 回归：空库/筛选无数据时 SUM 为 NULL，
+// 用量统计聚合必须返回 0 而不是扫描错误（模型配置/用量统计页空库场景）。
+func TestUsageTotalsEmptyStore(t *testing.T) {
+	st := newStatStore(t)
+	totals, err := st.UsageTotals("", "", "", 0, 0, "")
+	if err != nil {
+		t.Fatalf("UsageTotals empty: %v", err)
+	}
+	if totals.Requests != 0 || totals.TotalTokens != 0 {
+		t.Fatalf("unexpected totals: %+v", totals)
+	}
+	grand, err := st.UsageGrandTotals()
+	if err != nil {
+		t.Fatalf("UsageGrandTotals empty: %v", err)
+	}
+	if grand.Requests != 0 {
+		t.Fatalf("unexpected grand totals: %+v", grand)
+	}
+}

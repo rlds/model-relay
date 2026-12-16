@@ -164,12 +164,15 @@ func (s *Store) usagePoolClause(poolID []int64) (string, []any) {
 	return ` AND channel_id IN (SELECT id FROM channels WHERE pool_id=?)`, []any{id}
 }
 
-const usageAggCols = `SUM(requests) AS requests,
-	SUM(successes) AS successes, SUM(failures) AS failures,
-	SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens,
-	SUM(total_tokens) AS total_tokens, SUM(cache_read_tokens) AS cache_read_tokens,
-	SUM(cache_creation_tokens) AS cache_creation_tokens,
-	MAX(updated_at) AS updated_at`
+// usageAggCols 聚合列统一 COALESCE：无匹配行（新库/筛选无数据）时
+// SUM/MAX 返回 NULL，直接扫描到 int64/string 会报
+// “converting NULL to int64 is unsupported”（用量统计页在空库上必现）。
+const usageAggCols = `COALESCE(SUM(requests),0) AS requests,
+	COALESCE(SUM(successes),0) AS successes, COALESCE(SUM(failures),0) AS failures,
+	COALESCE(SUM(input_tokens),0) AS input_tokens, COALESCE(SUM(output_tokens),0) AS output_tokens,
+	COALESCE(SUM(total_tokens),0) AS total_tokens, COALESCE(SUM(cache_read_tokens),0) AS cache_read_tokens,
+	COALESCE(SUM(cache_creation_tokens),0) AS cache_creation_tokens,
+	COALESCE(MAX(updated_at),'') AS updated_at`
 
 // scanUsageRows 扫描聚合结果：dim 负责把各维度的分组列绑定到结构体
 // （返回这些列的 Scan 目标），其余 9 列固定为聚合指标。

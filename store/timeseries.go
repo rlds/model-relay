@@ -35,7 +35,7 @@ func (s *Store) RequestTimeseries(hours int, poolID int64) ([]*TimePoint, error)
 		       COUNT(*) AS requests,
 		       SUM(CASE WHEN r.status='success' THEN 1 ELSE 0 END) AS successes,
 		       SUM(CASE WHEN r.status='error' THEN 1 ELSE 0 END) AS failures,
-		       CAST(AVG(r.duration_ms) AS SIGNED) AS avg_ms,
+		       `+s.avgIntSQL("AVG(r.duration_ms)")+` AS avg_ms,
 		       SUM(r.total_tokens) AS total_tokens
 		FROM request_logs r
 		LEFT JOIN channels c ON c.id = r.channel_id
