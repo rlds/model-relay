@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"strings"
 
-	"model-relay/config"
+	"github.com/rlds/model-relay/config"
 )
 
 // Settings 是 model-relay 的运行配置。

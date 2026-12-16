@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"model-relay/config"
-	"model-relay/gateway"
-	"model-relay/store"
-	"model-relay/store/sqlite"
+	"github.com/rlds/model-relay/config"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/store"
+	"github.com/rlds/model-relay/store/sqlite"
 )
 
 // ---- mock upstreams ----

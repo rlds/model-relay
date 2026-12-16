@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 // Router picks the candidate channels for a requested model name

@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"model-relay/config"
-	"model-relay/gateway"
-	"model-relay/store/sqlite"
+	"github.com/rlds/model-relay/config"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/store/sqlite"
 )
 
 // newTimeoutFixture builds a relay server with one openai channel whose

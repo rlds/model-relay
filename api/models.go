@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 // ---- Codex 直连所需的 Responses 协议配套端点 ----

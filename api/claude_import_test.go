@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 func TestImportPreservesManualModels(t *testing.T) {

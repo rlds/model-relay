@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"model-relay/gateway"
-	"model-relay/store"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/store"
 )
 
 // ---- channels ----

@@ -1,6 +1,6 @@
 package relay
 
-import relayconfig "model-relay/config"
+import relayconfig "github.com/rlds/model-relay/config"
 
 // configFromSettings 把系统设置（SettingsProvider 来源，见 settings.go）映射为
 // relay 内部运行配置。这里只映射数据面/维护任务真正消费的字段：

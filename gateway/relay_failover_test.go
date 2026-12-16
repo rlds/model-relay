@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 func TestFailureConsumesAttempt(t *testing.T) {

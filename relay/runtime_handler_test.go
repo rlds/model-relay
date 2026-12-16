@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	relayapi "model-relay/api"
-	relayconfig "model-relay/config"
+	relayapi "github.com/rlds/model-relay/api"
+	relayconfig "github.com/rlds/model-relay/config"
 )
 
 // TestDataHandlerLazyInit：数据面 handler 在路由注册后、异步 Init 完成前

@@ -233,7 +233,8 @@ user 消息携带该会话人类消息的 JSON 数组）。中继识别这类请
 ## 目录结构（统一代码包）
 
 本仓库同时是单机版二进制与 chess/server 内嵌版的**唯一代码源**：
-server 以 Go module 依赖方式引用本仓库的公共包，不再复制 relay 代码。
+server 以 Go module 依赖方式引用本仓库的公共包（module
+`github.com/rlds/model-relay`），不再复制 relay 代码。
 
 ```
 model-relay/

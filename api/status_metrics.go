@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 // PoolStatus 池维度运行状态：实时调度 + 最近请求统计。

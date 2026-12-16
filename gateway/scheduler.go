@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 // Scheduler 实现渠道×模型维度的并发调度（并发控制 + 空闲优先 + 上限自适应学习）。

@@ -13,9 +13,9 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"model-relay/config"
-	"model-relay/gateway"
-	"model-relay/store"
+	"github.com/rlds/model-relay/config"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/store"
 )
 
 // newPoolAPITestServer 用 sqlite（表名与 MySQL 前缀一致，store.New 会走

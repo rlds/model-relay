@@ -12,11 +12,11 @@ import (
 	"strings"
 	"time"
 
-	"model-relay/config"
-	"model-relay/gateway"
-	"model-relay/state"
-	"model-relay/store"
-	"model-relay/wire"
+	"github.com/rlds/model-relay/config"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/state"
+	"github.com/rlds/model-relay/store"
+	"github.com/rlds/model-relay/wire"
 )
 
 // webuiHandler 返回内嵌管理台 handler；单机版由 cmd/relay 通过

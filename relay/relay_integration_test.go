@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	relayapi "model-relay/api"
-	relayconfig "model-relay/config"
-	"model-relay/gateway"
-	"model-relay/store"
+	relayapi "github.com/rlds/model-relay/api"
+	relayconfig "github.com/rlds/model-relay/config"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/store"
 )
 
 // 端到端：MySQL store + 真实 gateway + api handler + httptest 上游。

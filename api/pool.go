@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 // ---- 模型池 CRUD ----

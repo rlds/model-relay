@@ -3,8 +3,8 @@ package api
 import (
 	"net/http"
 
-	"model-relay/claudecfg"
-	"model-relay/store"
+	"github.com/rlds/model-relay/claudecfg"
+	"github.com/rlds/model-relay/store"
 )
 
 // ImportReport is the JSON result of a ~/.claude import run.

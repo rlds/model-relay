@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"model-relay/gateway"
-	"model-relay/store"
-	"model-relay/wire"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/store"
+	"github.com/rlds/model-relay/wire"
 )
 
 // handlePublic returns the data-plane handler for the given client-facing

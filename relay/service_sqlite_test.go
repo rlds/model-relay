@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"model-relay/config"
-	"model-relay/store"
-	"model-relay/store/sqlite"
+	"github.com/rlds/model-relay/config"
+	"github.com/rlds/model-relay/store"
+	"github.com/rlds/model-relay/store/sqlite"
 )
 
 // TestServiceSQLiteEndToEnd 覆盖统一门面的单机版装配路径：

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 func newAsyncLogTestGateway(writer func(*store.FailureLog) error) *Gateway {

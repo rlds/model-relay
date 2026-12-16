@@ -14,11 +14,11 @@ import (
 	"syscall"
 	"time"
 
-	"model-relay/config"
-	"model-relay/relay"
-	"model-relay/store"
-	"model-relay/store/sqlite"
-	"model-relay/webui"
+	"github.com/rlds/model-relay/config"
+	"github.com/rlds/model-relay/relay"
+	"github.com/rlds/model-relay/store"
+	"github.com/rlds/model-relay/store/sqlite"
+	"github.com/rlds/model-relay/webui"
 )
 
 func main() {

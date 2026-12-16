@@ -3,7 +3,7 @@ package api
 import (
 	"testing"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 func TestConfiguredChannelModels(t *testing.T) {

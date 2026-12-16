@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 type toggleSettings struct{ cfg Settings }

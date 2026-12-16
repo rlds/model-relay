@@ -11,8 +11,8 @@ import (
 	"fmt"
 	"time"
 
-	"model-relay/gateway"
-	"model-relay/state"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/state"
 )
 
 // slotSnapshot 返回管理面槽位快照：本地 + 共享状态合并。

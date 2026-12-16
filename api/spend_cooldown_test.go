@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"model-relay/config"
+	"github.com/rlds/model-relay/config"
 )
 
 // TestE2ESpendLimitCooldownSkipsSource：402 后该源冷却 2 分钟，冷却期内

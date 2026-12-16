@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 // contextDeadline returns a context.DeadlineExceeded error for classify tests.

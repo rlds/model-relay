@@ -6,7 +6,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"model-relay/schema"
+	"github.com/rlds/model-relay/schema"
 )
 
 func newStatStore(t *testing.T) *Store {

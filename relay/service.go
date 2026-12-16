@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
-	relayapi "model-relay/api"
-	"model-relay/gateway"
-	"model-relay/store"
+	relayapi "github.com/rlds/model-relay/api"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/store"
 )
 
 // StateMode 决定调度/熔断状态源。

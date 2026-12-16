@@ -12,8 +12,8 @@ import (
 
 	_ "modernc.org/sqlite" // 纯 Go SQLite 驱动（无 CGO）
 
-	"model-relay/schema"
-	"model-relay/store"
+	"github.com/rlds/model-relay/schema"
+	"github.com/rlds/model-relay/store"
 )
 
 // Open 打开（必要时创建）SQLite 数据库并执行幂等建表/增量迁移。

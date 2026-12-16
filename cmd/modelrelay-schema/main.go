@@ -24,7 +24,7 @@ import (
 
 	_ "github.com/go-sql-driver/mysql"
 
-	"model-relay/schema"
+	"github.com/rlds/model-relay/schema"
 )
 
 func main() {

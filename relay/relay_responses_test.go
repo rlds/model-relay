@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	relayapi "model-relay/api"
-	relayconfig "model-relay/config"
-	"model-relay/gateway"
-	"model-relay/store"
+	relayapi "github.com/rlds/model-relay/api"
+	relayconfig "github.com/rlds/model-relay/config"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/store"
 )
 
 // Responses（Codex 直连）数据面集成测试：真实 MySQL store + 真实 gateway

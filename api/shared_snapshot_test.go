@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"model-relay/gateway"
-	"model-relay/state"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/state"
 )
 
 type fakeSnapshotter struct{ slots []state.SlotState }

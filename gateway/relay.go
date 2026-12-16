@@ -14,11 +14,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"model-relay/config"
-	"model-relay/platform/httpclient"
-	"model-relay/state"
-	"model-relay/store"
-	"model-relay/wire"
+	"github.com/rlds/model-relay/config"
+	"github.com/rlds/model-relay/platform/httpclient"
+	"github.com/rlds/model-relay/state"
+	"github.com/rlds/model-relay/store"
+	"github.com/rlds/model-relay/wire"
 )
 
 // Failure kinds recorded into failure_logs.

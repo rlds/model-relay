@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 // TestE2EMultiModelChannel 验证同一渠道（端点+密钥）服务多个模型：

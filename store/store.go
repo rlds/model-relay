@@ -26,7 +26,7 @@ import (
 
 	_ "github.com/go-sql-driver/mysql" // server 现有 MySQL 驱动
 
-	"model-relay/schema"
+	"github.com/rlds/model-relay/schema"
 )
 
 // Store wraps the MySQL database.

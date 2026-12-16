@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"time"
 
-	relayapi "model-relay/api"
+	relayapi "github.com/rlds/model-relay/api"
 )
 
 // DataHandler 返回数据面 http.Handler；每次请求实时读取初始化状态。

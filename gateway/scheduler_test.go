@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

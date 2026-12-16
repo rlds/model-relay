@@ -1,4 +1,4 @@
-module model-relay
+module github.com/rlds/model-relay
 
 go 1.27.2
 

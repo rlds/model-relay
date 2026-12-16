@@ -6,8 +6,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"model-relay/config"
-	"model-relay/store"
+	"github.com/rlds/model-relay/config"
+	"github.com/rlds/model-relay/store"
 )
 
 func TestResponsesWebSocketUpgradeReturns405(t *testing.T) {

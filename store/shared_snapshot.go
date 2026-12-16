@@ -8,7 +8,7 @@ import (
 	"database/sql"
 	"time"
 
-	"model-relay/state"
+	"github.com/rlds/model-relay/state"
 )
 
 // SchedulerSlots 读取共享 scheduler_state 的全局槽位快照。

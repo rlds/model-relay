@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 // postResponses 用令牌调用 Responses 数据面，返回状态码与响应体。

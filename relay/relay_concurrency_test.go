@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	relayapi "model-relay/api"
-	relayconfig "model-relay/config"
-	"model-relay/gateway"
-	"model-relay/store"
+	relayapi "github.com/rlds/model-relay/api"
+	relayconfig "github.com/rlds/model-relay/config"
+	"github.com/rlds/model-relay/gateway"
+	"github.com/rlds/model-relay/store"
 )
 
 // 两个独立 API/gateway 实例共享 MySQL 状态，验证全局并发上限不被突破。

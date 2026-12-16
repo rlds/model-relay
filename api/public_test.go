@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"model-relay/store"
+	"github.com/rlds/model-relay/store"
 )
 
 // TestExtractSession: 头优先；anthropic metadata.user_id 提取 session 段；
