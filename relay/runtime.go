@@ -3,6 +3,7 @@ package relay
 import (
 	"fmt"
 	"net/http"
+	"time"
 
 	relayapi "model-relay/api"
 )
@@ -63,9 +64,16 @@ func (s *Service) ServeAdmin(w http.ResponseWriter, r *http.Request, subPath str
 	h.Handler().ServeHTTP(w, r2)
 }
 
-// Close 停止后台任务并释放 store（仅关闭本 Service 打开的连接池）。
+// Close 停止后台任务、冲刷故障日志并释放 store（仅关闭本 Service 打开的连接池）。
 func (s *Service) Close() error {
 	s.Stop()
+	s.mu.Lock()
+	gw := s.gw
+	s.mu.Unlock()
+	if gw != nil {
+		gw.FlushFailureLogs(2 * time.Second)
+		gw.Close()
+	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if s.st != nil {

@@ -46,6 +46,9 @@ type Options struct {
 	HeartbeatEvery time.Duration
 	// MaintenanceEvery 日志保留期清理周期；<=0 默认 1h。
 	MaintenanceEvery time.Duration
+	// AsyncFailureLogs 为 true 时故障日志异步批量写（server 多实例默认；
+	// 单机版默认同步，保证失败记录立即可查）。
+	AsyncFailureLogs bool
 	// RequireIntegration 为 true 时额外校验 server 集成字段
 	// （public_base_url / token_encryption_key）；单机版保持 false。
 	RequireIntegration bool
@@ -197,6 +200,9 @@ func (s *Service) buildLocked(cfg Settings) {
 		rc.AdminKey = s.adminKey
 	}
 	gw := gateway.New(s.st, rc, s.log)
+	if s.opts.AsyncFailureLogs {
+		gw.EnableAsyncFailureLogs()
+	}
 	if s.opts.StateMode == StateShared {
 		// *store.Store 实现 state.Shared（MySQL 共享表）。
 		gw.Shared = s.st

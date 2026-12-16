@@ -159,13 +159,29 @@ func New(st *store.Store, cfg *config.Config, logger *slog.Logger) *Gateway {
 		log:            logger,
 		sourcePenalty:  make(map[int64]sourcePenaltyState),
 		sourceAuthFail: make(map[int64]bool),
-		failureLogCh:   make(chan *store.FailureLog, 1024), // T-17：异步批量写入
-		failureLogStop: make(chan struct{}),
 	}
 	g.failureLogWriter = g.St.InsertFailureLog
+	return g
+}
+
+// EnableAsyncFailureLogs 启动故障日志异步写入（有界队列 + 单写协程）。
+//
+// server 多实例开启（转发路径不被慢 DB 阻塞）；单机版默认保持同步写入，
+// 保证失败记录立即可查、测试与排障不需要额外等待/flush。
+// 必须在开始处理请求前调用（装配期）。
+func (g *Gateway) EnableAsyncFailureLogs() {
+	if g == nil {
+		return
+	}
+	g.failureLogMu.Lock()
+	defer g.failureLogMu.Unlock()
+	if g.failureLogCh != nil || g.failureLogClosed {
+		return
+	}
+	g.failureLogCh = make(chan *store.FailureLog, 1024)
+	g.failureLogStop = make(chan struct{})
 	g.failureLogWG.Add(1)
 	go g.failureLogWorker()
-	return g
 }
 
 // newUpstreamHTTPClient 构造 relay 上游客户端。
@@ -1392,7 +1408,16 @@ func joinErrParts(code any, typ, msg string) string {
 // insertFailureLog 把故障日志投递到异步队列：调用方（转发路径）不被 DB 写入阻塞。
 // 队列满时丢弃并计数告警（故障日志允许少量丢失，不能拖慢/阻塞转发）。
 func (g *Gateway) insertFailureLog(l *store.FailureLog) {
-	if l == nil || g.failureLogCh == nil {
+	if l == nil {
+		return
+	}
+	// 同步模式（单机版/测试）：直接写库，失败记录立即可查。
+	if g.failureLogCh == nil {
+		if g.failureLogWriter != nil {
+			if err := g.failureLogWriter(l); err != nil {
+				g.log.Error("insert failure log", "err", err)
+			}
+		}
 		return
 	}
 	g.failureLogMu.RLock()
@@ -1427,6 +1452,9 @@ func (g *Gateway) failureLogWorker() {
 
 // FlushFailureLogs 等待队列中的故障日志写完（测试/优雅关闭使用）。
 func (g *Gateway) FlushFailureLogs(timeout time.Duration) bool {
+	if g == nil || g.failureLogCh == nil {
+		return true
+	}
 	deadline := time.Now().Add(timeout)
 	for time.Now().Before(deadline) {
 		if g.failureLogPending.Load() == 0 {
@@ -1439,7 +1467,11 @@ func (g *Gateway) FlushFailureLogs(timeout time.Duration) bool {
 
 // Close 停止异步日志写协程并冲刷队列（Gateway 被热替换/进程退出时调用）。
 func (g *Gateway) Close() {
-	if g == nil || g.failureLogStop == nil {
+	if g == nil {
+		return
+	}
+	if g.failureLogStop == nil {
+		g.CloseIdleConnections()
 		return
 	}
 	g.failureLogMu.Lock()
